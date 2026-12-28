@@ -141,40 +141,53 @@
     </footer>
   </main>
 
-  <script>
-    // Guest information will be connected later.
-    // Do not add private guest names here yet.
 
-    const guests = [];
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbzlG_vf7YFvtxhbI7QlXbRwqPxXXISubuAG4SgoH366zowwSe9EIWfMei2KacXlHQ2D/exec";
 
-    function findTable() {
-      const name = document
-        .getElementById("guestName")
-        .value.trim()
-        .toLowerCase();
+function findTable() {
+  const name = document.getElementById("guestName").value.trim();
+  const result = document.getElementById("result");
 
-      const result = document.getElementById("result");
+  if (!name) {
+    result.textContent = "Please enter your full name.";
+    return;
+  }
 
-      if (!name) {
-        result.textContent = "Please enter your name.";
-        return;
-      }
+  result.textContent = "Looking for your table...";
 
-      const guest = guests.find(person =>
-        person.name.toLowerCase() === name
-      );
+  const callbackName = "seatingResponse";
 
-      if (guest && guest.table) {
-        result.innerHTML =
-          "Your assigned table is:" +
-          '<span class="table-number">' +
-          guest.table +
-          "</span>";
-      } else {
-        result.textContent =
-          "We couldn't find your name. Please check with our wedding team.";
-      }
+  window[callbackName] = function(data) {
+    delete window[callbackName];
+
+    if (data.found) {
+      result.textContent = "Your assigned table is:";
+      const table = document.createElement("span");
+      table.className = "table-number";
+      table.textContent = data.table;
+      result.appendChild(table);
+    } else {
+      result.textContent =
+        "We couldn't find your name. Please check with our wedding team.";
     }
-  </script>
+  };
+
+  const script = document.createElement("script");
+
+  script.src = API_URL +
+    "?name=" + encodeURIComponent(name) +
+    "&callback=" + callbackName;
+
+  script.onerror = function() {
+    delete window[callbackName];
+    result.textContent =
+      "Unable to connect. Please try again.";
+  };
+
+  document.body.appendChild(script);
+}
+</script>
+
 </body>
 </html>
