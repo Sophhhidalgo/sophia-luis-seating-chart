@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#67121F">
+  <title>Sophia & Luis | Find Your Table</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #faf8f5;
+      color: #302522;
+      font-family: Georgia, serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 430px;
+      text-align: center;
+      background: white;
+      padding: 42px 25px;
+      border: 1px solid #e8ded9;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px #67121f12;
+    }
+
+    .monogram {
+      color: #67121F;
+      font-size: 28px;
+      letter-spacing: 5px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      color: #67121F;
+      font-size: 34px;
+      font-weight: normal;
+      margin: 0 0 10px;
+    }
+
+    .date {
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: #927c74;
+      margin-bottom: 38px;
+    }
+
+    .subtitle {
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: #786c67;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    input {
+      width: 100%;
+      padding: 16px;
+      margin-top: 20px;
+      border: 1px solid #d8c9c4;
+      border-radius: 5px;
+      font-size: 16px;
+      outline-color: #67121F;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 14px;
+      padding: 16px;
+      border: none;
+      border-radius: 5px;
+      background: #67121F;
+      color: white;
+      font-size: 14px;
+      letter-spacing: 2px;
+      cursor: pointer;
+    }
+
+    #result {
+      margin-top: 28px;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .table-number {
+      display: block;
+      color: #67121F;
+      font-size: 36px;
+      margin-top: 8px;
+    }
+
+    footer {
+      margin-top: 40px;
+      color: #a3948e;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <div class="monogram">S & L</div>
+
+    <h1>Sophia & Luis</h1>
+
+    <div class="date">FEBRUARY 20, 2027</div>
+
+    <div class="subtitle">Find Your Table</div>
+
+    <p>
+      Welcome to our wedding!
+      Enter your full name below to find your seat.
+    </p>
+
+    <input
+      id="guestName"
+      type="text"
+      placeholder="Enter your full name"
+      autocomplete="name"
+    >
+
+    <button onclick="findTable()">FIND MY TABLE</button>
+
+    <div id="result" aria-live="polite"></div>
+
+    <footer>
+      WITH LOVE, SOPHIA & LUIS
+    </footer>
+  </main>
+
+  <script>
+    // Guest information will be connected later.
+    // Do not add private guest names here yet.
+
+    const guests = [];
+
+    function findTable() {
+      const name = document
+        .getElementById("guestName")
+        .value.trim()
+        .toLowerCase();
+
+      const result = document.getElementById("result");
+
+      if (!name) {
+        result.textContent = "Please enter your name.";
+        return;
+      }
+
+      const guest = guests.find(person =>
+        person.name.toLowerCase() === name
+      );
+
+      if (guest && guest.table) {
+        result.innerHTML =
+          "Your assigned table is:" +
+          '<span class="table-number">' +
+          guest.table +
+          "</span>";
+      } else {
+        result.textContent =
+          "We couldn't find your name. Please check with our wedding team.";
+      }
+    }
+  </script>
+</body>
+</html>
