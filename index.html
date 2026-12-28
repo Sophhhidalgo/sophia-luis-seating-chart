@@ -1,11 +1,15 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#67121F">
-  <title>Sophia & Luis | Find Your Table</title>
+  <title>The Figueras Sanchez Wedding</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 
   <style>
     * { box-sizing: border-box; }
@@ -34,16 +38,23 @@
     }
 
     .monogram {
-      color: #67121F;
-      font-size: 28px;
-      letter-spacing: 5px;
       margin-bottom: 20px;
+    }
+
+    .monogram img {
+      display: block;
+      width: 150px;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
     }
 
     h1 {
       color: #67121F;
-      font-size: 34px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 46px;
       font-weight: normal;
+      line-height: 1.3;
       margin: 0 0 10px;
     }
 
@@ -112,35 +123,38 @@
 
 <body>
   <main class="container">
-    <div class="monogram">S & L</div>
 
-    <h1>Sophia & Luis</h1>
+    <div class="monogram">
+      <img src="monograma-sl.png" alt="Monograma SL">
+    </div>
 
-    <div class="date">FEBRUARY 20, 2027</div>
+    <h1>The Figueras Sanchez Wedding</h1>
 
-    <div class="subtitle">Find Your Table</div>
+    <div class="date">20 DE FEBRERO DE 2027</div>
+
+    <div class="subtitle">Encuentra tu mesa</div>
 
     <p>
-      Welcome to our wedding!
-      Enter your full name below to find your seat.
+      ¡Bienvenidos a nuestra boda!
+      Escribe tu nombre completo tal como aparece en tu RSVP para encontrar tu mesa.
     </p>
 
     <input
       id="guestName"
       type="text"
-      placeholder="Enter your full name"
+      placeholder="Nombre completo"
       autocomplete="name"
     >
 
-    <button onclick="findTable()">FIND MY TABLE</button>
+    <button onclick="findTable()">BUSCAR MI MESA</button>
 
     <div id="result" aria-live="polite"></div>
 
     <footer>
-      WITH LOVE, SOPHIA & LUIS
+      CON AMOR, SOPHIA & LUIS
     </footer>
-  </main>
 
+  </main>
 
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbzlG_vf7YFvtxhbI7QlXbRwqPxXXISubuAG4SgoH366zowwSe9EIWfMei2KacXlHQ2D/exec";
@@ -150,11 +164,11 @@ function findTable() {
   const result = document.getElementById("result");
 
   if (!name) {
-    result.textContent = "Please enter your full name.";
+    result.textContent = "Por favor, escribe tu nombre completo.";
     return;
   }
 
-  result.textContent = "Looking for your table...";
+  result.textContent = "Buscando tu mesa...";
 
   const callbackName = "seatingResponse";
 
@@ -162,14 +176,17 @@ function findTable() {
     delete window[callbackName];
 
     if (data.found) {
-      result.textContent = "Your assigned table is:";
+      result.textContent = "Tu mesa asignada es:";
+
       const table = document.createElement("span");
       table.className = "table-number";
       table.textContent = data.table;
+
       result.appendChild(table);
+
     } else {
       result.textContent =
-        "We couldn't find your name. Please check with our wedding team.";
+        "No encontramos tu nombre. Por favor, consulta con nuestro equipo de bodas.";
     }
   };
 
@@ -182,7 +199,7 @@ function findTable() {
   script.onerror = function() {
     delete window[callbackName];
     result.textContent =
-      "Unable to connect. Please try again.";
+      "No fue posible conectar. Por favor, intenta nuevamente.";
   };
 
   document.body.appendChild(script);
